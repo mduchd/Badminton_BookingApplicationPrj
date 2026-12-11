@@ -126,11 +126,6 @@ export const adminApi = {
     return res.data.data
   },
 
-  async getFacilities(params?: { search?: string; status?: string; district?: string }): Promise<AdminFacilityItem[]> {
-    const res = await client.get('/v1/admin/facilities', { params })
-    return res.data.data
-  },
-
   async approveFacility(id: number | string, action: 'APPROVE' | 'REJECT', reason?: string): Promise<AdminFacilityItem> {
     const res = await client.patch(`/v1/admin/facilities/${id}/approval`, {
       action,

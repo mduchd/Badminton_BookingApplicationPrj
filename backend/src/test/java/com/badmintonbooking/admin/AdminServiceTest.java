@@ -1,7 +1,6 @@
 package com.badmintonbooking.admin;
 
 import com.badmintonbooking.admin.dto.*;
-import com.badmintonbooking.admin.entity.SystemSetting;
 import com.badmintonbooking.admin.service.AdminService;
 import com.badmintonbooking.admin.service.SystemSettingService;
 import com.badmintonbooking.booking.entity.Booking;

@@ -6,9 +6,7 @@ import org.springframework.stereotype.Component;
 
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
-import java.math.BigDecimal;
 import java.net.URI;
-import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -167,24 +165,6 @@ public class PayOsHelper {
         } catch (Exception e) {
             log.warn("Lỗi khi tự động xác nhận webhook payOS: {}", e.getMessage());
             return false;
-        }
-    }
-
-    /**
-     * Tạo URL VietQR chuẩn NAPAS phục vụ hiển thị mã QR thanh toán trên giao diện (Fallback/Offline)
-     */
-    public String generateVietQrUrl(String bankBin, String accountNumber, BigDecimal amount, String description) {
-        try {
-            String encodedDesc = URLEncoder.encode(description, StandardCharsets.UTF_8);
-            return String.format(
-                    "https://img.vietqr.io/image/%s-%s-compact2.png?amount=%d&addInfo=%s",
-                    bankBin,
-                    accountNumber,
-                    amount.longValue(),
-                    encodedDesc
-            );
-        } catch (Exception e) {
-            return "";
         }
     }
 

@@ -83,21 +83,6 @@ public class JwtTokenProvider {
         } catch (Exception ex) { return -1; }
     }
 
-    public Long getUserIdFromToken(String token) {
-        try {
-            String[] parts = token.split("\\.");
-            String payloadJson = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
-            int subIdx = payloadJson.indexOf("\"sub\":\"");
-            if (subIdx != -1) {
-                int start = subIdx + 7;
-                int end = payloadJson.indexOf("\"", start);
-                return Long.parseLong(payloadJson.substring(start, end).trim());
-            }
-        } catch (Exception ignored) {
-        }
-        return null;
-    }
-
     public String getEmailFromToken(String token) {
         try {
             String[] parts = token.split("\\.");

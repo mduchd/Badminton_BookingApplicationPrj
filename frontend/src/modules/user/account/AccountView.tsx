@@ -56,7 +56,6 @@ interface AccountViewProps {
   onUpdateUser: (updated: User) => void
   onLogout: () => void
   onNavigateHome: () => void
-  onOpenAIChat?: () => void
 }
 
 export type ActiveAccountSection =

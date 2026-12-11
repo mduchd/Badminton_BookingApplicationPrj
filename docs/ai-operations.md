@@ -24,7 +24,7 @@ Tài liệu phản ánh mã nguồn ngày 09/11/2026. Những mục cần xác m
 7. Gửi lại POST `/api/bookings` với cùng `Idempotency-Key` và payload: chỉ một booking. Dùng lại key với payload khác phải nhận 409. Kiểm tra hai request đồng thời cùng slot khác khách chỉ có một HOLD thành công.
 8. Gửi request AI trên hai instance: tổng quota theo client không vượt 15/phút. Xác nhận migration V16 và profile prod đang dùng.
 9. Thử provider timeout/JSON lỗi: 503 hoặc thông báo fallback, không tạo booking. Quota: 429. Lỗi không trả stacktrace/secret.
-10. Kiểm tra mobile, tablet và desktop. Bốn ca E2E local đã đạt tại 360/768/1366/1920 px; xem docs/basic-ai-verification.md.
+10. Kiểm tra mobile, tablet và desktop. Bốn ca E2E local đã đạt tại 360/768/1366/1920 px.
 
 ## Theo dõi và sự cố
 
