@@ -1,6 +1,6 @@
 package com.badmintonbooking.user.ai.controller;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.user.ai.dto.AiSearchRequest;
 import com.badmintonbooking.user.ai.dto.AiSearchResponse;
 import com.badmintonbooking.user.ai.service.AiSearchOrchestratorService;
@@ -32,7 +32,7 @@ public class AiSearchController {
         String clientKey = principal != null ? principal.getName() : resolveClientIp(httpRequest);
 
         AiSearchResponse response = orchestratorService.orchestrateSearch(request, clientKey);
-        return ResponseEntity.ok(ApiResponse.success(response, "Phân tích AI và tìm kiếm sân thành công"));
+        return ResponseEntity.ok(ApiResponse.ok(response, "Phân tích AI và tìm kiếm sân thành công"));
     }
 
     @GetMapping("/quota")
@@ -42,7 +42,7 @@ public class AiSearchController {
     ) {
         String clientKey = principal != null ? principal.getName() : resolveClientIp(httpRequest);
         int quota = orchestratorService.checkRemainingQuota(clientKey);
-        return ResponseEntity.ok(ApiResponse.success(
+        return ResponseEntity.ok(ApiResponse.ok(
                 Map.of("remainingQuota", quota, "maxQuotaPerMinute", 15),
                 "Truy vấn quota AI thành công"
         ));

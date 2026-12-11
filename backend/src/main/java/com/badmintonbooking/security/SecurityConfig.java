@@ -28,6 +28,9 @@ public class SecurityConfig {
     @Value("${app.cors.allowed-origins:http://localhost:*,http://127.0.0.1:*,https://smashcourt-booking.vercel.app,https://smashcourt-booking.netlify.app}")
     private List<String> allowedOrigins;
 
+    @Value("${springdoc.api-docs.enabled:false}")
+    private boolean apiDocsEnabled;
+
     public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
@@ -43,7 +46,11 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-            .authorizeHttpRequests(auth -> auth
+            .authorizeHttpRequests(auth -> {
+                if (apiDocsEnabled) {
+                    auth.requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs", "/v3/api-docs/**").permitAll();
+                }
+                auth
                 .requestMatchers("/api/v1/admin/**").hasRole("SYSTEM_ADMIN")
                 .requestMatchers("/api/v1/auth/**").permitAll()
                 .requestMatchers("/api/v1/account/**").authenticated()
@@ -56,8 +63,8 @@ public class SecurityConfig {
                 .requestMatchers("/error").permitAll()
                 .requestMatchers("/api/bookings/**", "/api/bookings", "/api/payments/**").hasAnyRole("CUSTOMER", "COURT_OWNER", "SYSTEM_ADMIN")
                 .requestMatchers("/api/courts/**", "/api/v1/ai/**", "/api/webhooks/payos", "/api/webhooks/payos/**", "/ws/**", "/ws").permitAll()
-                .anyRequest().denyAll()
-            )
+                .anyRequest().denyAll();
+            })
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();

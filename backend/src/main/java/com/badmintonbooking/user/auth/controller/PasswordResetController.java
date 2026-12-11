@@ -1,6 +1,6 @@
 package com.badmintonbooking.user.auth.controller;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.user.auth.service.PasswordResetService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -21,16 +21,16 @@ public class PasswordResetController {
     public record ResetRequest(@NotBlank @Size(max=100) String token, @NotBlank @Size(min=8,max=72) String password) {}
 
     @GetMapping("/capabilities")
-    public ApiResponse<Map<String, Boolean>> capabilities() { return ApiResponse.success(Map.of("passwordReset", resets.isAvailable()), "Cấu hình tài khoản"); }
+    public ApiResponse<Map<String, Boolean>> capabilities() { return ApiResponse.ok(Map.of("passwordReset", resets.isAvailable()), "Cấu hình tài khoản"); }
     @PostMapping("/forgot-password")
     public ApiResponse<Void> request(@Valid @RequestBody EmailRequest request, HttpServletRequest http) {
         limit(http.getRemoteAddr()); resets.request(request.email());
-        return ApiResponse.success(null, "Nếu email thuộc tài khoản đang hoạt động, bạn sẽ nhận được liên kết đặt lại mật khẩu.");
+        return ApiResponse.ok(null, "Nếu email thuộc tài khoản đang hoạt động, bạn sẽ nhận được liên kết đặt lại mật khẩu.");
     }
     @PostMapping("/reset-password")
     public ApiResponse<Void> reset(@Valid @RequestBody ResetRequest request, HttpServletRequest http) {
         limit(http.getRemoteAddr()); resets.reset(request.token(), request.password());
-        return ApiResponse.success(null, "Đã đổi mật khẩu. Hãy đăng nhập lại.");
+        return ApiResponse.ok(null, "Đã đổi mật khẩu. Hãy đăng nhập lại.");
     }
     private synchronized void limit(String key) {
         long cutoff = System.currentTimeMillis() - 900_000;

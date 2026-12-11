@@ -1,6 +1,6 @@
 package com.badmintonbooking.user.auth.controller;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.user.auth.dto.AuthResponse;
 import com.badmintonbooking.user.auth.dto.LoginRequest;
 import com.badmintonbooking.user.auth.dto.PhoneLoginRequest;
@@ -31,7 +31,7 @@ public class AuthController {
     @PostMapping("/google")
     public ResponseEntity<ApiResponse<AuthResponse>> google(@Valid @RequestBody GoogleLoginRequest request) {
         try {
-            return ResponseEntity.ok(ApiResponse.success(authService.loginWithGoogle(googleTokenVerifier.verify(request.credential())), "Đăng nhập thành công"));
+            return ResponseEntity.ok(ApiResponse.ok(authService.loginWithGoogle(googleTokenVerifier.verify(request.credential())), "Đăng nhập thành công"));
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiResponse.error(e.getMessage()));
         }
@@ -41,7 +41,7 @@ public class AuthController {
     public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
         try {
             AuthResponse response = authService.login(request);
-            return ResponseEntity.ok(ApiResponse.success(response, "Đăng nhập thành công"));
+            return ResponseEntity.ok(ApiResponse.ok(response, "Đăng nhập thành công"));
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ApiResponse.error(e.getMessage()));
@@ -54,7 +54,7 @@ public class AuthController {
     @PostMapping("/login/phone")
     public ResponseEntity<ApiResponse<AuthResponse>> loginByPhone(@Valid @RequestBody PhoneLoginRequest request) {
         try {
-            return ResponseEntity.ok(ApiResponse.success(authService.loginByPhone(request), "Đăng nhập thành công"));
+            return ResponseEntity.ok(ApiResponse.ok(authService.loginByPhone(request), "Đăng nhập thành công"));
         } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(ApiResponse.error(e.getMessage()));
         } catch (Exception e) {
@@ -67,7 +67,7 @@ public class AuthController {
         try {
             AuthResponse response = authService.register(request);
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body(ApiResponse.success(response, "Đăng ký tài khoản thành công"));
+                    .body(ApiResponse.ok(response, "Đăng ký tài khoản thành công"));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(ApiResponse.error(e.getMessage()));
@@ -83,7 +83,7 @@ public class AuthController {
     ) {
         try {
             UserResponse response = authService.getProfileByToken(authHeader);
-            return ResponseEntity.ok(ApiResponse.success(response, "Lấy thông tin người dùng thành công"));
+            return ResponseEntity.ok(ApiResponse.ok(response, "Lấy thông tin người dùng thành công"));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                     .body(ApiResponse.error(e.getMessage()));

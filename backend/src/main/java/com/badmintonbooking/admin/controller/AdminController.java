@@ -1,7 +1,6 @@
 package com.badmintonbooking.admin.controller;
 
 import com.badmintonbooking.admin.dto.*;
-import com.badmintonbooking.admin.entity.AloBookingFacilityProfile;
 import com.badmintonbooking.admin.repository.AloBookingFacilityProfileRepository;
 import com.badmintonbooking.admin.service.AdminService;
 import com.badmintonbooking.common.dto.ApiResponse;
@@ -48,8 +47,8 @@ public class AdminController {
     }
 
     @GetMapping("/facilities/alobooking-profiles")
-    public ApiResponse<List<AloBookingFacilityProfile>> getAloBookingProfiles() {
-        return ApiResponse.ok(profiles.findAll(), "Lấy hồ sơ công khai AloBooking thành công");
+    public ApiResponse<List<AloBookingFacilityProfileDto>> getAloBookingProfiles() {
+        return ApiResponse.ok(profiles.findAll().stream().map(AloBookingFacilityProfileDto::from).toList(), "Lấy hồ sơ công khai AloBooking thành công");
     }
 
     @GetMapping("/facilities/page")

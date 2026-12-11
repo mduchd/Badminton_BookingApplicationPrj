@@ -1,6 +1,6 @@
 package com.badmintonbooking.user.auth.controller;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.user.auth.dto.ProfileUpdateRequest;
 import com.badmintonbooking.user.auth.dto.UserResponse;
 import com.badmintonbooking.user.auth.service.ProfileService;
@@ -16,6 +16,6 @@ public class ProfileController {
 
     @PatchMapping("/profile")
     public ApiResponse<UserResponse> update(Principal principal, @Valid @RequestBody ProfileUpdateRequest request) {
-        return ApiResponse.success(profiles.update(principal, request), "Đã lưu hồ sơ");
+        return ApiResponse.ok(profiles.update(principal, request), "Đã lưu hồ sơ");
     }
 }

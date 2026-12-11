@@ -21,3 +21,10 @@ payos:
 
 payment:
   frontend-url: ${PAYMENT_FRONTEND_URL:https://smashcourt-booking.vercel.app}
+
+# Tài liệu API tắt trên production, đặt SWAGGER_ENABLED=true khi cần demo.
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}

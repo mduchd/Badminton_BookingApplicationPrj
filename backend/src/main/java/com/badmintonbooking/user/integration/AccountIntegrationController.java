@@ -1,6 +1,6 @@
 package com.badmintonbooking.user.integration;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.user.auth.dto.UserResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -17,11 +17,11 @@ public class AccountIntegrationController {
     private final String frontendUrl;
     public AccountIntegrationController(AccountIntegrationService service,@Value("${app.frontend-url:http://localhost:5173}") String frontendUrl) { this.service=service; this.frontendUrl=frontendUrl.replaceAll("/+$",""); }
     public record TokenRequest(@NotBlank @Size(max=4096) String token) {}
-    @GetMapping("/api/v1/account/integrations") public ApiResponse<Map<String,Boolean>> capabilities() { return ApiResponse.success(service.capabilities(),"Kết nối tài khoản"); }
-    @PostMapping("/api/v1/account/push") public ApiResponse<UserResponse> subscribe(Principal user,@Valid @RequestBody TokenRequest request) { return ApiResponse.success(service.subscribe(user,request.token()),"Đã bật thông báo"); }
-    @DeleteMapping("/api/v1/account/push") public ApiResponse<UserResponse> unsubscribe(Principal user,@RequestBody(required=false) TokenRequest request) { return ApiResponse.success(service.unsubscribe(user,request==null?null:request.token()),"Đã cập nhật thông báo"); }
-    @PostMapping("/api/v1/account/calendar/connect") public ApiResponse<Map<String,String>> connect(Principal user) { return ApiResponse.success(Map.of("url",service.startCalendar(user),"callbackOrigin",service.callbackOrigin()),"Kết nối Google Calendar"); }
-    @DeleteMapping("/api/v1/account/calendar") public ApiResponse<UserResponse> disconnect(Principal user) { return ApiResponse.success(service.disconnectCalendar(user),"Đã ngắt kết nối lịch"); }
+    @GetMapping("/api/v1/account/integrations") public ApiResponse<Map<String,Boolean>> capabilities() { return ApiResponse.ok(service.capabilities(),"Kết nối tài khoản"); }
+    @PostMapping("/api/v1/account/push") public ApiResponse<UserResponse> subscribe(Principal user,@Valid @RequestBody TokenRequest request) { return ApiResponse.ok(service.subscribe(user,request.token()),"Đã bật thông báo"); }
+    @DeleteMapping("/api/v1/account/push") public ApiResponse<UserResponse> unsubscribe(Principal user,@RequestBody(required=false) TokenRequest request) { return ApiResponse.ok(service.unsubscribe(user,request==null?null:request.token()),"Đã cập nhật thông báo"); }
+    @PostMapping("/api/v1/account/calendar/connect") public ApiResponse<Map<String,String>> connect(Principal user) { return ApiResponse.ok(Map.of("url",service.startCalendar(user),"callbackOrigin",service.callbackOrigin()),"Kết nối Google Calendar"); }
+    @DeleteMapping("/api/v1/account/calendar") public ApiResponse<UserResponse> disconnect(Principal user) { return ApiResponse.ok(service.disconnectCalendar(user),"Đã ngắt kết nối lịch"); }
 
     @GetMapping(value="/api/v1/auth/calendar/callback",produces=MediaType.TEXT_HTML_VALUE)
     public ResponseEntity<String> callback(@RequestParam(defaultValue="") String state,@RequestParam(defaultValue="") String code) {

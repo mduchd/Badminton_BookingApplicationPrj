@@ -1,6 +1,6 @@
 package com.badmintonbooking.court.controller;
 
-import com.badmintonbooking.common.ApiResponse;
+import com.badmintonbooking.common.dto.ApiResponse;
 import com.badmintonbooking.common.exception.ResourceNotFoundException;
 import com.badmintonbooking.court.dto.*;
 import com.badmintonbooking.court.service.FacilityQueryService;
@@ -30,7 +30,7 @@ public class PublicFacilityController {
         ).stream().map(f -> new LegacyFacilitySummary(
                 f.id(), f.name(), f.address(), f.district(), f.latitude(), f.longitude(), f.openHours(), f.minPrice()
         )).toList();
-        return ApiResponse.success(results, "Danh sách cụm sân");
+        return ApiResponse.ok(results, "Danh sách cụm sân");
     }
 
     @GetMapping("/api/facilities")
