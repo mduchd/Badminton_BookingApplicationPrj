@@ -23,8 +23,6 @@ export const ROUTES = {
   ADMIN_PORTAL: '/admin',
 } as const
 
-export type AppRoute = typeof ROUTES[keyof typeof ROUTES]
-
 export type MainNavTab = 'home' | 'map' | 'khampha' | 'trending' | 'account'
 
 export const getNavTabFromPath = (pathname: string): MainNavTab => {
