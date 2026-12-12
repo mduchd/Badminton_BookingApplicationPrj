@@ -1,12 +1,14 @@
 import { Button } from '../../../components/shared/Button'
 import { DialogFrame } from '../../../components/shared/DialogFrame'
 import { useEffect, useRef } from 'react'
-import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { X, ExternalLink, AlertCircle, CheckCircle2, RotateCw } from 'lucide-react'
 import { toast } from 'sonner'
 import { QRCodeSVG } from 'qrcode.react'
 import type { BookingResponse } from '../types'
-import { createCheckout, getPaymentByBookingId } from '../services/bookingApi'
+import { simulatePayment, createCheckout, getPaymentByBookingId } from '../services/bookingApi'
+
+const demo = import.meta.env.VITE_SOA_DEMO === 'true'
 
 interface PaymentCheckoutModalProps {
   isOpen: boolean
@@ -22,7 +24,7 @@ export function PaymentCheckoutModal({ isOpen, onClose, booking, onSuccess, onPa
   const checkout = useQuery({
     queryKey: ['checkout-session', booking?.id],
     queryFn: () => createCheckout(booking!.id, {
-      paymentMethod: 'PAYOS',
+      paymentMethod: demo ? 'MOCK' : 'PAYOS',
       returnUrl: `${window.location.origin}/booking-success/${booking!.id}`,
       cancelUrl: `${window.location.origin}/checkout/${booking!.id}`,
     }),
@@ -34,8 +36,13 @@ export function PaymentCheckoutModal({ isOpen, onClose, booking, onSuccess, onPa
     queryKey: ['payment-status', booking?.id],
     queryFn: () => getPaymentByBookingId(booking!.id),
     enabled: isOpen && !!booking && !!checkout.data,
-    refetchInterval: (query) => query.state.data?.status === 'SUCCESS' ? false : 3000,
+    refetchInterval: (query) => ['SUCCESS', 'FAILED', 'EXPIRED'].includes(query.state.data?.status ?? '') ? false : 3000,
     retry: false,
+  })
+  const simulation = useMutation({
+    mutationFn: (scenario: Parameters<typeof simulatePayment>[1]) => simulatePayment(booking!.id, scenario),
+    retry: false,
+    onSettled: () => { void payment.refetch() },
   })
   const isPaid = payment.data?.status === 'SUCCESS'
   useEffect(() => {
@@ -104,7 +111,23 @@ export function PaymentCheckoutModal({ isOpen, onClose, booking, onSuccess, onPa
               <div className="inline-flex h-10 w-10 animate-spin items-center justify-center text-[#1b7a42]">
                 <RotateCw className="h-6 w-6" />
               </div>
-              <p className="text-sm font-medium text-slate-700">Đang khởi tạo cổng thanh toán payOS...</p>
+              <p className="text-sm font-medium text-slate-700">Đang tạo phiên thanh toán…</p>
+            </div>
+          ) : demo && checkout.data ? (
+            <div className="space-y-3 py-4 text-center">
+              <p className="font-semibold">Thanh toán mô phỏng · {checkout.data.amount.toLocaleString('vi-VN')} đ</p>
+              {['FAILED', 'EXPIRED'].includes(payment.data?.status ?? '') ? (
+                <p role="alert">Giao dịch không thành công. Bạn có thể hủy đơn trong lịch sử đặt sân.</p>
+              ) : payment.isError || simulation.isPending ? (
+                <p role="status">Đang đối soát giao dịch. Vui lòng chờ kết quả.</p>
+              ) : (
+                <>
+                  {simulation.isError && <p role="alert">Chưa nhận được phản hồi. Hệ thống sẽ kiểm tra lại cùng mã giao dịch.</p>}
+                  <Button className="w-full" onClick={() => simulation.mutate('SUCCESS')}>Thành công</Button>
+                  <Button variant="secondary" className="w-full" onClick={() => simulation.mutate('DELAYED_SUCCESS')}>Phản hồi chậm</Button>
+                  <Button variant="secondary" className="w-full" onClick={() => simulation.mutate('FAILED')}>Thất bại</Button>
+                </>
+              )}
             </div>
           ) : checkout.isError || !checkout.data?.checkoutUrl?.startsWith('https://') ? (
             <div className="space-y-4">

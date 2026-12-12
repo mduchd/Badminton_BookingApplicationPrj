@@ -37,6 +37,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     @Query("SELECT b FROM Booking b WHERE b.id = :id")
     Optional<Booking> findByIdForUpdate(@Param("id") Long id);
 
+    @Query("SELECT b.id FROM Booking b WHERE b.status IN :statuses AND b.holdExpiresAt <= :threshold ORDER BY b.id")
+    List<Long> expiredIds(@Param("statuses") Collection<BookingStatus> statuses, @Param("threshold") OffsetDateTime threshold);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT b FROM Booking b WHERE b.status IN :statuses AND b.holdExpiresAt <= :threshold ORDER BY b.id")
     List<Booking> findExpiredHolds(

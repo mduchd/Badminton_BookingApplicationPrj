@@ -323,7 +323,7 @@ export function MainApp() {
   }
 
   const handleBookingSuccess = (booking: BookingResponse) => {
-    toast.info('Vui lòng thanh toán payOS để hoàn tất đặt sân.')
+    toast.info(import.meta.env.VITE_SOA_DEMO === 'true' ? 'Hãy chọn tình huống thanh toán mô phỏng.' : 'Vui lòng thanh toán payOS để hoàn tất đặt sân.')
     navigate(`/checkout/${booking.id}`)
   }
 

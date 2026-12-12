@@ -2,6 +2,8 @@ package com.badmintonbooking.booking.service;
 
 import com.badmintonbooking.admin.service.SystemSettingService;
 import com.badmintonbooking.booking.dto.CheckoutRequest;
+import com.badmintonbooking.booking.dto.Settlement;
+import com.badmintonbooking.booking.dto.Settlement.Scenario;
 import com.badmintonbooking.booking.dto.CheckoutResponse;
 import com.badmintonbooking.booking.entity.Booking;
 import com.badmintonbooking.booking.entity.CourtOccupancy;
@@ -87,6 +89,8 @@ public class PaymentService {
     private final ApplicationEventPublisher eventPublisher;
     private final PayOsHelper payOsHelper;
     private final Environment environment;
+    @Autowired(required = false)
+    private RemoteSettlement settlement;
     private SystemSettingService systemSettingService;
 
     public PaymentService(BookingRepository bookingRepository,
@@ -134,6 +138,9 @@ public class PaymentService {
         }
 
         String method = request.getResolvedPaymentMethod();
+        if (settlement != null && !"MOCK".equals(method)) {
+            throw new BadRequestException("Bản SOA local chỉ dùng thanh toán mô phỏng.");
+        }
         if (!method.equals("PAYOS") && !method.equals("MOCK")) throw new BadRequestException("Phương thức thanh toán không hợp lệ");
         if (method.equals("MOCK") && !mockAllowed()) throw new BadRequestException("Thanh toán thử nghiệm không khả dụng");
         PaymentProvider provider = method.equals("PAYOS") ? PaymentProvider.PAYOS : PaymentProvider.MOCK;
@@ -144,6 +151,14 @@ public class PaymentService {
         Optional<Payment> existing = paymentRepository.findByBookingId(bookingId);
         if (existing.isPresent() && existing.get().getStatus() == PaymentStatus.SUCCESS) {
             throw new BadRequestException("Đơn đặt sân này đã được thanh toán xác nhận thành công!");
+        }
+
+        if (settlement != null && existing.isPresent()) {
+            Payment saved = existing.get();
+            if (saved.getProvider() != PaymentProvider.MOCK || saved.getStatus() != PaymentStatus.PENDING) {
+                throw new BadRequestException("Phiên đã đóng. Vui lòng kiểm tra đơn hiện tại.");
+            }
+            return toCheckoutResponse(booking, saved.getProviderOrderCode(), "Dùng lại phiên đã tạo.");
         }
 
         // Tái sử dụng Payment record nếu đã tồn tại để đảm bảo Idempotent Checkout
@@ -157,6 +172,7 @@ public class PaymentService {
                 ? payment.getProviderOrderCode()
                 : (System.currentTimeMillis() % 1000000000L) + (long) (Math.random() * 1000);
 
+        if (settlement != null) orderCode = 1_000_000_000_000L + bookingId;
         payment.setProvider(provider);
         payment.setProviderOrderCode(orderCode);
         payment.setAmount(booking.getTotalAmount());
@@ -230,6 +246,14 @@ public class PaymentService {
 
     @Transactional
     public CheckoutResponse processMockSuccess(Long bookingId, Long orderCode, Long customerId) {
+        return simulate(bookingId, orderCode, customerId, Scenario.SUCCESS);
+    }
+
+    @Transactional
+    public CheckoutResponse simulate(Long bookingId, Long orderCode, Long customerId, Scenario scenario) {
+        if (scenario == null || scenario == Scenario.CLOSE || (settlement == null && scenario != Scenario.SUCCESS)) {
+            throw new BadRequestException("Kịch bản không hợp lệ.");
+        }
         if (!mockAllowed()) throw new BadRequestException("Thanh toán thử nghiệm không khả dụng");
         Booking booking = requireOwnedBooking(bookingRepository.findByIdForUpdate(bookingId), customerId);
 
@@ -248,6 +272,22 @@ public class PaymentService {
             throw new BadRequestException("Đơn không còn giữ khung giờ.");
         }
 
+        if (settlement != null) {
+            Payment pending = requiredMock(bookingId);
+            if (orderCode != null && !orderCode.equals(pending.getProviderOrderCode())) {
+                throw new BadRequestException("Mã giao dịch không khớp.");
+            }
+            if (pending.getStatus() == PaymentStatus.PENDING) {
+                try {
+                    reconcile(booking, pending, scenario);
+                } catch (ExternalServiceException unavailable) {
+                    log.warn("Chờ đối soát đơn {}", bookingId);
+                    return toCheckoutResponse(booking, pending.getProviderOrderCode(), "Chưa rõ kết quả. Đang đối soát.");
+                }
+            }
+            return toCheckoutResponse(booking, pending.getProviderOrderCode(), pending.getStatus().name());
+        }
+
         // 1. Cập nhật Payment
         Payment payment = paymentRepository.findByBookingId(bookingId).orElseGet(() -> {
             Payment p = new Payment();
@@ -258,6 +298,48 @@ public class PaymentService {
             return p;
         });
 
+        return recordSuccess(booking, payment, occupancies, now, "MOCK-TXN-" + System.currentTimeMillis());
+    }
+
+    private Payment requiredMock(Long bookingId) {
+        return paymentRepository.findByBookingId(bookingId)
+                .filter(p -> p.getProvider() == PaymentProvider.MOCK)
+                .orElseThrow(() -> new BadRequestException("Cần khởi tạo phiên MOCK trước."));
+    }
+
+    private void reconcile(Booking booking, Payment payment, Scenario command) {
+        Settlement receipt = settlement.resolve(booking, payment, command);
+        if (receipt == null) return;
+        switch (receipt.outcome()) {
+            case "SUCCESS" -> {
+                var holds = occupancyRepository.findByBookingId(booking.getId());
+                if (!hasActiveHold(booking, receipt.recordedAt(), holds)) {
+                    throw new ExternalServiceException("Cần đối soát thủ công, giữ nguyên trạng thái đơn.");
+                }
+                recordSuccess(booking, payment, holds, receipt.recordedAt(), "SOA-" + receipt.orderCode());
+            }
+            case "FAILED" -> payment.setStatus(PaymentStatus.FAILED);
+            case "EXPIRED" -> payment.setStatus(PaymentStatus.EXPIRED);
+            default -> throw new ExternalServiceException("Chưa xác định kết quả thanh toán.");
+        }
+    }
+
+    // Chỉ gọi sau khi đã khóa đơn. Nếu không liên lạc được, không tự ý nhả sân.
+    @Transactional
+    public boolean canRelease(Booking booking) {
+        if (settlement == null) return true;
+        if (booking.getStatus() == BookingStatus.CONFIRMED) {
+            throw new BadRequestException("Đơn đã thu tiền, cần xử lý hoàn tiền trước khi hủy.");
+        }
+        if (booking.getStatus() != BookingStatus.PENDING_PAYMENT) return true;
+        Payment payment = requiredMock(booking.getId());
+        if (payment.getStatus() == PaymentStatus.PENDING) reconcile(booking, payment, Scenario.CLOSE);
+        return payment.getStatus() == PaymentStatus.FAILED || payment.getStatus() == PaymentStatus.EXPIRED;
+    }
+
+    private CheckoutResponse recordSuccess(Booking booking, Payment payment, List<CourtOccupancy> occupancies,
+                                           OffsetDateTime now, String reference) {
+        Long bookingId = booking.getId();
         double currentRate = systemSettingService != null ? systemSettingService.getEffectiveCommissionRate() : 5.0;
         BigDecimal fee = payment.getAmount() != null
                 ? payment.getAmount().multiply(BigDecimal.valueOf(currentRate / 100.0)).setScale(2, RoundingMode.HALF_UP)
@@ -265,7 +347,7 @@ public class PaymentService {
 
         payment.setStatus(PaymentStatus.SUCCESS);
         payment.setPaidAt(now);
-        payment.setTransactionRef("MOCK-TXN-" + System.currentTimeMillis());
+        payment.setTransactionRef(reference);
         payment.setCommissionRate(currentRate);
         payment.setCommissionAmount(fee);
         paymentRepository.save(payment);
@@ -410,9 +492,18 @@ public class PaymentService {
         return true;
     }
 
-    @Transactional(readOnly = true)
+    @Transactional
     public Payment getPaymentByBookingId(Long bookingId, Long customerId) {
-        requireOwnedBooking(bookingRepository.findById(bookingId), customerId);
+        if (settlement != null) {
+            Booking booking = requireOwnedBooking(bookingRepository.findByIdForUpdate(bookingId), customerId);
+            if (booking.getStatus() == BookingStatus.PENDING_PAYMENT) {
+                Payment payment = requiredMock(bookingId);
+                if (payment.getStatus() == PaymentStatus.PENDING) reconcile(booking, payment, null);
+                return payment;
+            }
+        } else {
+            requireOwnedBooking(bookingRepository.findById(bookingId), customerId);
+        }
         return paymentRepository.findByBookingId(bookingId)
                 .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy giao dịch cho đơn #" + bookingId));
     }

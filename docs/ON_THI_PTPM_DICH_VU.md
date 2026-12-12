@@ -2,25 +2,14 @@
 
 ## 0. Câu mở đầu nên nói
 
-SmashCourt là hệ thống đặt sân cầu lông/pickleball gồm một **frontend React** và một **backend Spring Boot** cung cấp **REST API (JSON)**, dùng **PostgreSQL**, và **tích hợp nhiều dịch vụ bên ngoài**.
+Bản SOA của SmashCourt có ba tiến trình cung cấp dịch vụ nghiệp vụ qua REST. Cùng một JAR được khởi động ba lần với ba vai trò riêng. Dịch vụ Đặt sân điều phối yêu cầu từ React, duy trì trạng thái đơn và kiểm soát giữ chỗ.
 
-Backend là **modular monolith** (một khối, chia module), **không phải microservices**: mọi module chạy chung một tiến trình, chung một database, gọi nhau bằng lời gọi hàm Java chứ không qua HTTP.
+```text
+React 5180 → Đặt sân 8182 ──→ Sân 8181 (kiểm tra lịch và tính giá)
+                          └─→ Thanh toán 8183 (ghi và tra cứu biên nhận)
+```
 
-```
- Trình duyệt (React, host Vercel/Netlify)
-      | HTTPS REST + JWT            | SDK trực tiếp: Google Sign-In, Firebase, bản đồ
-      v
- Backend Spring Boot (host Render)
-      |-- module security / user (auth, ai, integration) / court / booking / admin
-      |
-      |-- PostgreSQL
-      |-- payOS            (tạo link thanh toán; payOS gọi ngược lại bằng webhook)
-      |-- DeepSeek         (AI đọc câu hỏi tìm sân)
-      |-- Google           (xác thực đăng nhập, Calendar API)
-      |-- Firebase FCM     (thông báo đẩy)
-      |-- Cloudinary       (lưu ảnh)
-      |-- SMTP             (email quên mật khẩu)
-```
+[Xem hợp đồng, dữ liệu và quy trình chạy thử](SOA.md). Khi demo hãy chọn đúng cổng 5180. Các tích hợp payOS và AI bên dưới mô tả khả năng của hệ thống khi có cấu hình riêng. Bản SOA local dùng thanh toán mô phỏng và tắt gọi mô hình AI.
 
 ## 1. Dịch vụ bên ngoài
 
@@ -60,7 +49,7 @@ Tài liệu API: Swagger UI tại `/swagger-ui.html` (production tắt mặc đ�
 
 ## 3. Dịch vụ nội bộ: ai gọi ai
 
-(Không liệt kê Repository, vì hầu như service nào cũng gọi.)
+Bảng liệt kê các lớp Java. Trong bản SOA, `AvailabilityPort` được triển khai bởi `RemoteCourt` kết nối 8181 và `PaymentService` dùng `RemoteSettlement` kết nối 8183. Các lời gọi còn lại trong cùng tiến trình là lời gọi Java.
 
 | Service | Gọi tới | Được gọi bởi |
 |---|---|---|
@@ -98,7 +87,15 @@ Tài liệu API: Swagger UI tại `/swagger-ui.html` (production tắt mặc đ�
 2. Đăng nhập Google: `GoogleTokenVerifier.verify()` trước, rồi mới tới `AuthService`.
 3. Request sau gửi `Authorization: Bearer <token>`; `JwtAuthenticationFilter` kiểm token, trạng thái tài khoản, `tokenVersion`, vai trò.
 
-### Đặt sân và thanh toán (luồng quan trọng nhất, nên thuộc)
+### Đặt sân và thanh toán trong bản SOA
+
+1. Khách xem lịch qua API Đặt sân. Đặt sân gọi Sân để lấy các khung giờ và giá.
+2. Khi khách bấm giữ chỗ, Đặt sân kiểm tra lại qua REST, sau đó lưu đơn và lịch chiếm dụng trong một giao dịch.
+3. Checkout lưu mã giao dịch. Thanh toán ghi tối đa một biên nhận cho mỗi đơn.
+4. Khi thử phản hồi chậm, Thanh toán lưu kết quả rồi chờ 6 giây. Đặt sân chỉ chờ 2 giây và giữ trạng thái chờ. Lần tra cứu sau hoặc tác vụ nền sẽ xác nhận đơn.
+5. Khi hủy, Đặt sân kiểm tra và đóng phiên qua API Thanh toán trước khi trả sân. Nếu đã nhận tiền, yêu cầu hủy bị từ chối.
+
+### Luồng payOS của bản một tiến trình
 1. `POST /api/bookings` (kèm `Idempotency-Key`) → `BookingController` → `BookingIdempotencyService` → `BookingService`.
 2. `BookingService` hỏi `SystemSettingService` (bảo trì?) → `AvailabilityService` (còn trống, giá bao nhiêu).
 3. Lưu booking `HELD` + `court_occupancies` loại `HOLD` → `SlotEventPublisher` phát `HELD`.
@@ -123,9 +120,11 @@ Tài liệu API: Swagger UI tại `/swagger-ui.html` (production tắt mặc đ�
 
 ## 6. Câu hỏi có thể gặp
 
-**Sao không gọi là microservices?** Một codebase, một lần deploy, một database, gọi nhau trong bộ nhớ. Ưu: đơn giản, transaction dễ. Nhược: không scale hay deploy riêng từng phần.
+**Chứng minh ba dịch vụ phối hợp thế nào?** Đối chiếu PID và cổng, tạo đơn trên 8182, kiểm tra giá do 8181 trả về và đối chiếu mã giao dịch trên biên nhận của 8183. Nếu Sân ngừng phản hồi, Đặt sân không tự tính giá để tạo đơn.
 
-**Nếu tách microservices thì tách thế nào?** User/Auth, Catalog (sân, giá), Booking, Payment, Notification, AI Search. Cần thêm API Gateway, message broker thay cho Spring Event, database riêng, Saga cho luồng đặt sân và thanh toán.
+**Dịch vụ nào được tái sử dụng?** Sân phục vụ tra cứu lịch theo ngày và kiểm tra giá khi tạo đơn. Thanh toán được gọi khi thu tiền, khi kiểm tra kết quả và khi hủy phiên chưa trả tiền.
+
+**Nếu khách đóng trình duyệt sau khi thanh toán?** Đặt sân định kỳ hỏi Thanh toán theo mã đã lưu. Chỉ khi nhận được kết quả xác định, hệ thống mới xác nhận đơn hoặc cho phép giải phóng khung giờ.
 
 **API của em RESTful ở điểm nào?** Tài nguyên theo URL, dùng đúng GET/POST/PUT/PATCH/DELETE, mã trạng thái HTTP, JSON, **stateless** nhờ JWT. Phần lớn API trả khung `{success, message, data, timestamp}` (`ApiResponse`); API chủ sân, sân yêu thích và webhook thì chưa theo khung này.
 

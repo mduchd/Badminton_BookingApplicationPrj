@@ -1,0 +1,68 @@
+# Dùng REST Client trong VS Code. Chạy lần lượt từ trên xuống.
+# Sau khi thử xong một kịch bản, đổi ngày hoặc giờ và khóa yêu cầu cho đơn tiếp theo.
+@base = http://127.0.0.1:8182/api
+@date = {{$datetime "YYYY-MM-DD" 15 d}}
+@start = 18:00
+@end = 19:00
+@key = soa-demo-001
+
+### Kiểm tra ba tiến trình
+GET http://127.0.0.1:8181/actuator/health
+
+###
+GET http://127.0.0.1:8182/actuator/health
+
+###
+GET http://127.0.0.1:8183/actuator/health
+
+### Đăng nhập
+# @name login
+POST {{base}}/v1/auth/login
+Content-Type: application/json
+
+{"email":"customer@smashcourt.vn","password":"123456"}
+
+### Xem lịch
+GET {{base}}/courts/3/availability?date={{date}}
+
+### Kiểm tra giá
+POST {{base}}/courts/check-availability
+Content-Type: application/json
+
+{"courtId":3,"date":"{{date}}","startTime":"{{start}}","endTime":"{{end}}"}
+
+### Gửi hai lần cùng khóa để kiểm tra mã đơn
+# @name hold
+POST {{base}}/bookings
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Idempotency-Key: {{key}}
+Content-Type: application/json
+
+{"courtId":3,"bookingDate":"{{date}}","startTime":"{{start}}","endTime":"{{end}}"}
+
+### Tạo phiên
+# @name checkout
+POST {{base}}/bookings/{{hold.response.body.$.data.id}}/checkout
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{"paymentMethod":"MOCK"}
+
+### Chọn DELAYED_SUCCESS, SUCCESS hoặc FAILED cho mỗi đơn mới
+POST {{base}}/payments/simulate?scenario=DELAYED_SUCCESS
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+Content-Type: application/json
+
+{"bookingId":{{hold.response.body.$.data.id}},"orderCode":{{checkout.response.body.$.data.orderCode}}}
+
+### Đối soát kết quả
+GET {{base}}/payments/booking/{{hold.response.body.$.data.id}}
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+### Hủy khi chưa thu tiền hoặc bị từ chối nếu đã thu tiền
+POST {{base}}/bookings/{{hold.response.body.$.data.id}}/cancel
+Authorization: Bearer {{login.response.body.$.data.accessToken}}
+
+### Tra cứu trạng thái đơn
+GET {{base}}/bookings/{{hold.response.body.$.data.id}}
+Authorization: Bearer {{login.response.body.$.data.accessToken}}

@@ -74,5 +74,10 @@ export const bookingApi = {
   },
 };
 
+export async function simulatePayment(bookingId: number, scenario: 'SUCCESS' | 'FAILED' | 'DELAYED_SUCCESS') {
+  const result = await client.post<ApiResponse<CheckoutResponse>>('/payments/simulate', { bookingId }, { params: { scenario } })
+  return result.data.data
+}
+
 export const createCheckout = bookingApi.createCheckout;
 export const getPaymentByBookingId = bookingApi.getPaymentByBookingId;

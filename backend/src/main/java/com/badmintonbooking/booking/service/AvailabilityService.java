@@ -27,7 +27,8 @@ import java.util.List;
 
 @Service
 @Transactional(readOnly = true)
-public class AvailabilityService {
+@org.springframework.context.annotation.Profile("!soa-booking")
+public class AvailabilityService implements AvailabilityPort {
 
     public static final ZoneId ZONE_VN = ZoneId.of("Asia/Ho_Chi_Minh");
 

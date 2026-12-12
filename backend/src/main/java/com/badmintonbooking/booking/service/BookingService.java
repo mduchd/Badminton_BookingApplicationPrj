@@ -39,12 +39,15 @@ public class BookingService {
     @Value("${booking.hold-duration-minutes:10}")
     private int holdDurationMinutes;
 
+    @Autowired(required = false)
+    private PaymentService payments;
+
     private final BookingRepository bookingRepository;
     private final CourtOccupancyRepository occupancyRepository;
     private final CourtRepository courtRepository;
     private final FacilityRepository facilityRepository;
     private final UserRepository userRepository;
-    private final AvailabilityService availabilityService;
+    private final AvailabilityPort availabilityService;
     private final SlotEventPublisher slotEventPublisher;
     private SystemSettingService systemSettingService;
 
@@ -53,7 +56,7 @@ public class BookingService {
                           CourtRepository courtRepository,
                           FacilityRepository facilityRepository,
                           UserRepository userRepository,
-                          AvailabilityService availabilityService,
+                          AvailabilityPort availabilityService,
                           SlotEventPublisher slotEventPublisher) {
         this.bookingRepository = bookingRepository;
         this.occupancyRepository = occupancyRepository;
@@ -221,6 +224,10 @@ public class BookingService {
             throw new BadRequestException("Không thể hủy đơn đặt sân đã hoàn thành!");
         }
 
+        if (payments != null && !payments.canRelease(booking)) {
+            // Giao dịch đã thành công trong khi chờ phản hồi. Phải commit kết quả đối soát.
+            return toResponseWithLookups(booking);
+        }
         booking.transitionTo(BookingStatus.CANCELLED);
         booking.setUpdatedAt(OffsetDateTime.now());
         bookingRepository.save(booking);

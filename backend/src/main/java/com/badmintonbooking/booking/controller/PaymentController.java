@@ -51,6 +51,13 @@ public class PaymentController {
     /**
      * Giả lập thanh toán thành công ngay ở Local / Test mà không cần tài khoản ngân hàng
      */
+    @PostMapping("/payments/simulate")
+    public ApiResponse<CheckoutResponse> simulate(@Valid @RequestBody MockPayRequest request,
+            @RequestParam com.badmintonbooking.booking.dto.Settlement.Scenario scenario, Authentication authentication) {
+        return ApiResponse.ok(paymentService.simulate(request.bookingId(), request.orderCode(),
+                currentUserId(authentication), scenario));
+    }
+
     @PostMapping("/payments/mock-success")
     public ResponseEntity<ApiResponse<CheckoutResponse>> mockPay(
             @Valid @RequestBody MockPayRequest request, Authentication authentication

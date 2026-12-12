@@ -66,6 +66,10 @@ public class BookingController {
             @PathVariable("id") Long id, Authentication authentication
     ) {
         BookingResponse response = bookingService.cancelBooking(id, customerId(authentication));
+        if (response.status() == com.badmintonbooking.booking.enums.BookingStatus.CONFIRMED) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(ApiResponse.error("Đã xác nhận thu tiền, đơn vẫn giữ sân."));
+        }
         return ResponseEntity.ok(ApiResponse.ok(response, "Hủy đơn đặt sân và giải phóng khung giờ thành công"));
     }
 }

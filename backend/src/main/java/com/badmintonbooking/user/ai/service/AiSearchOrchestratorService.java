@@ -8,6 +8,7 @@ import com.badmintonbooking.court.repository.PriceRuleRepository;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.Duration;
+import com.badmintonbooking.booking.service.AvailabilityPort;
 import com.badmintonbooking.booking.service.AvailabilityService;
 import java.util.Locale;
 import com.badmintonbooking.user.ai.dto.AiRecommendedCourtDto;
@@ -27,13 +28,13 @@ public class AiSearchOrchestratorService {
     private final FacilityRepository facilityRepository;
     private final CourtRepository courtRepository;
     private final PriceRuleRepository priceRuleRepository;
-    private final AvailabilityService availabilityService;
+    private final AvailabilityPort availabilityService;
 
     public AiSearchOrchestratorService(LlmClient llmClient,
                                        AiRateLimiterService rateLimiterService,
                                        FacilityRepository facilityRepository,
                                        CourtRepository courtRepository, PriceRuleRepository priceRuleRepository,
-                                       AvailabilityService availabilityService) {
+                                       AvailabilityPort availabilityService) {
         this.llmClient = llmClient;
         this.rateLimiterService = rateLimiterService;
         this.facilityRepository = facilityRepository;

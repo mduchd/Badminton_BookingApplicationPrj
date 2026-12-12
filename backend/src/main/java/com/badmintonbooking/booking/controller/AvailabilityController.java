@@ -3,7 +3,7 @@ package com.badmintonbooking.booking.controller;
 import com.badmintonbooking.booking.dto.CheckAvailabilityRequest;
 import com.badmintonbooking.booking.dto.CheckAvailabilityResponse;
 import com.badmintonbooking.booking.dto.CourtAvailabilityResponse;
-import com.badmintonbooking.booking.service.AvailabilityService;
+import com.badmintonbooking.booking.service.AvailabilityPort;
 import com.badmintonbooking.common.dto.ApiResponse;
 import jakarta.validation.Valid;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -16,9 +16,9 @@ import java.time.LocalDate;
 @RequestMapping("/api/courts")
 public class AvailabilityController {
 
-    private final AvailabilityService availabilityService;
+    private final AvailabilityPort availabilityService;
 
-    public AvailabilityController(AvailabilityService availabilityService) {
+    public AvailabilityController(AvailabilityPort availabilityService) {
         this.availabilityService = availabilityService;
     }
 

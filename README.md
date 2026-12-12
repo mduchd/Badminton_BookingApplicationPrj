@@ -1,7 +1,11 @@
 # Badminton-Booking-Application (SmashCourt)
 
 Hệ thống đặt sân cầu lông: frontend React (Vite) và backend Spring Boot cung cấp REST API (JSON), dùng PostgreSQL và tích hợp payOS, Google, Firebase, Cloudinary, DeepSeek.
-Backend là modular monolith: các module `user`, `court`, `booking`, `admin`, `security` chạy chung một tiến trình.
+## Bản SOA dùng để nghiệm thu
+
+Đọc [hướng dẫn SOA, hợp đồng REST và kiểm thử](docs/SOA.md). Ba tiến trình Spring Boot chạy từ một JAR. Đặt sân (8182) hỏi Sân (8181) về lịch và giá, rồi gọi Thanh toán (8183) để ghi nhận hoặc tra cứu kết quả. React chạy trên cổng 5180. Chế độ này dùng PostgreSQL và mô phỏng thanh toán.
+
+Các cách chạy một tiến trình bên dưới vẫn dùng được để phát triển, nhưng không khởi động bộ ba dịch vụ.
 
 ## Chạy từ mã nguồn
 
