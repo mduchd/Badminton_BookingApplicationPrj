@@ -1,0 +1,31 @@
+{
+  "foreignPricing": {
+    "ownerFacilityId": 107,
+    "victimFacilityId": 108,
+    "victimCourtId": 41,
+    "ruleId": 10,
+    "updateStatus": 200,
+    "beforePrice": 110000.0,
+    "afterPrice": 190000.0
+  },
+  "suspensionBypass": {
+    "adminSuspendStatus": 200,
+    "ownerPutStatus": 200,
+    "customerBookingStatus": 201,
+    "bookingId": 21,
+    "bookingState": "HELD"
+  },
+  "futureCourtDeletion": {
+    "bookingDate": "2026-11-12",
+    "bookingState": "HELD",
+    "courtId": 39,
+    "deleteStatus": 500,
+    "databaseCourtStatus": "ACTIVE",
+    "response": {
+      "success": false,
+      "message": "Đã xảy ra lỗi trên hệ thống. Vui lòng thử lại sau.",
+      "data": null,
+      "timestamp": "2026-11-10T18:00:53.407691700Z"
+    }
+  }
+}

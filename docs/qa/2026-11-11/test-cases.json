@@ -1,0 +1,3348 @@
+[
+  {
+    "group": "API CRUD",
+    "name": "Auth register ADMIN",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Auth register USER",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Auth register USER2",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Auth register OWNER",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Auth register OWNER2",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin login",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Login USER",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Login OWNER",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Login OWNER2",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject duplicate email",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject self-registration as admin",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject bad password",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      401
+    ],
+    "actualStatus": 401,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject invalid registration",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/register",
+    "actor": "guest",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Read profile USER",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Read profile OWNER",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Read profile ADMIN",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject malformed token",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "actor": "invalid token",
+    "expectedStatus": [
+      401
+    ],
+    "actualStatus": 401,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/v1/admin/dashboard",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/dashboard",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/v1/admin/users",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/v1/admin/settings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/settings",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/owner/facilities",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/owner/bookings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/bookings",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/bookings/me",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/me",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Guest denied /api/facilities/favorites",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/favorites",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "USER denied admin /api/v1/admin/dashboard",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/dashboard",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "USER denied admin /api/v1/admin/users",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "USER denied admin /api/v1/admin/transactions",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/transactions",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "USER denied admin /api/v1/admin/settings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/settings",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "OWNER denied admin /api/v1/admin/dashboard",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/dashboard",
+    "actor": "OWNER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "OWNER denied admin /api/v1/admin/users",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "actor": "OWNER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "OWNER denied admin /api/v1/admin/transactions",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/transactions",
+    "actor": "OWNER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "OWNER denied admin /api/v1/admin/settings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/settings",
+    "actor": "OWNER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User denied mutation/read POST /api/owner/facilities",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User denied mutation/read GET /api/owner/dashboard",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/dashboard",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User denied mutation/read PATCH /api/v1/admin/users/1/role",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/1/role",
+    "actor": "USER",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner CREATE facility",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 CREATE facility",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner READ own facilities",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner UPDATE facility persists",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/facilities/101",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Public detail reads updated facility",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/101",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Public facility pagination",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/page?keyword=QA%2008987751&size=1",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Public metadata",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/metadata",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject empty facility name",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject reversed opening hours",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/facilities/101",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign PUT /api/owner/facilities/101",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/facilities/101",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign DELETE /api/owner/facilities/101",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/facilities/101",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign PATCH /api/owner/facilities/101/status",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/101/status",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign GET /api/owner/facilities/101/price-rules",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign GET /api/owner/facilities/101/maintenance",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/maintenance",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign GET /api/owner/dashboard?facilityId=101",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/dashboard?facilityId=101",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign GET /api/owner/bookings?facilityId=101",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/bookings?facilityId=101",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner CREATE subcourt",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/courts",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner UPDATE subcourt",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/courts/25",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Public READ subcourts",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/101/courts",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 cannot edit foreign court",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/courts/25",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 cannot delete foreign court",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/courts/25",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject negative court price",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/courts",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner CREATE pricing",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner READ pricing",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner UPDATE pricing",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/price-rules/8",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 denied foreign pricing edit",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/price-rules/8",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject foreign court on pricing create",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject foreign court on pricing UPDATE",
+    "result": "FAIL",
+    "method": "PUT",
+    "path": "/api/owner/price-rules/8",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 200,
+    "response": {
+      "id": 8,
+      "facilityId": 101,
+      "courtId": 23,
+      "courtName": "Sân #23",
+      "name": "QA price",
+      "dayOfWeek": 0,
+      "dayType": "ALL",
+      "customerType": "CASUAL",
+      "startTime": "18:00:00",
+      "endTime": "22:00:00",
+      "pricePerSlot": 150000,
+      "pricePerHour": 150000.0,
+      "slotDurationMinutes": 60,
+      "effectiveFrom": null,
+      "effectiveTo": null
+    },
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject reversed pricing window",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE pricing",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/price-rules/8",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Verify pricing removed",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/price-rules",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Read court availability",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/courts/25/availability?date=2026-11-12",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Interval check calculates server price",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/courts/check-availability",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User UPDATE profile",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/account/profile",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User profile READ after update",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/auth/me",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User cannot edit role via profile",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/account/profile",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User CREATE favorite",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/facilities/favorites/101",
+    "actor": "USER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Favorite PUT idempotent",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/facilities/favorites/101",
+    "actor": "USER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User READ favorites",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/favorites",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Favorites isolated between users",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/favorites",
+    "actor": "USER2",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User DELETE favorite",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/facilities/favorites/101",
+    "actor": "USER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Verify favorite removed",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/favorites",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject favorite missing facility",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/facilities/favorites/9223372036854775800",
+    "actor": "USER",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User CREATE booking HOLD",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Booking retry idempotent",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Idempotency rejects changed payload",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      409
+    ],
+    "actualStatus": 409,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User READ booking",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/9",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User READ booking list",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/me",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User2 denied foreign booking/payment GET /api/bookings/9",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/9",
+    "actor": "USER2",
+    "expectedStatus": [
+      400,
+      403,
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User2 denied foreign booking/payment POST /api/bookings/9/cancel",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/9/cancel",
+    "actor": "USER2",
+    "expectedStatus": [
+      400,
+      403,
+      404
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User2 denied foreign booking/payment POST /api/bookings/9/checkout",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/9/checkout",
+    "actor": "USER2",
+    "expectedStatus": [
+      400,
+      403,
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User2 denied foreign booking/payment GET /api/payments/booking/9",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/payments/booking/9",
+    "actor": "USER2",
+    "expectedStatus": [
+      400,
+      403,
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject overlapping booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER2",
+    "expectedStatus": [
+      409
+    ],
+    "actualStatus": 409,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner READ customer bookings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/bookings?facilityId=101",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner cannot confirm unpaid booking",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/9/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner cannot complete unpaid booking",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/9/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 cannot cancel foreign booking",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/9/status",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "User CANCEL booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/9/cancel",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Cancelled slot is available again",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/courts/check-availability",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Cancelled booking cannot checkout",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/9/checkout",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject past booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject reversed booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject outside opening hours",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400,
+      409
+    ],
+    "actualStatus": 409,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner CREATE maintenance",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/maintenance",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner READ maintenance",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/maintenance",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Maintenance blocks booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      409
+    ],
+    "actualStatus": 409,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject overlapping maintenance",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/maintenance",
+    "actor": "OWNER",
+    "expectedStatus": [
+      409
+    ],
+    "actualStatus": 409,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner2 cannot release maintenance",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/maintenance/10",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE maintenance",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/maintenance/10",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Maintenance removed",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities/101/maintenance",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Released maintenance slot available",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/courts/check-availability",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/dashboard",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/dashboard",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/facilities",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/facilities",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/facilities/page",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/facilities/page",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/facilities/districts",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/facilities/districts",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/facilities/alobooking-profiles",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/facilities/alobooking-profiles",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/users",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/users",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/transactions",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/transactions",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ /api/v1/admin/settings",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin user search and role filter",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/users?search=08987751&role=CUSTOMER",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin facility search filter",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/facilities/page?search=08987751&size=100",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin REJECT facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/101/approval",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Rejected facility hidden from public detail",
+    "result": "FAIL",
+    "method": "GET",
+    "path": "/api/facilities/101",
+    "actor": "guest",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 200,
+    "response": {
+      "facility": {
+        "id": 101,
+        "ownerId": 27,
+        "name": "QA 08987751 updated",
+        "slug": "qa-08987751-main",
+        "city": "Hà Nội",
+        "district": "Cầu Giấy",
+        "ward": "Dịch Vọng",
+        "streetAddress": "123 Test",
+        "address": "123 Test, Cầu Giấy, Hà Nội",
+        "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+        "latitude": 21.03,
+        "longitude": 105.79,
+        "distanceKm": null,
+        "openTime": "06:00:00",
+        "closeTime": "23:00:00",
+        "openHours": "06:00 - 23:00",
+        "phone": "0901234567",
+        "messengerUrl": null,
+        "description": null,
+        "logoUrl": null,
+        "imageUrl": null,
+        "galleryImages": [],
+        "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+        "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+        "sportType": "badminton",
+        "rating": 0.0,
+        "reviewCount": 0,
+        "minPrice": 110000.0,
+        "maxPrice": 120000.0,
+        "pricePerHour": 110000.0,
+        "status": "REJECTED",
+        "isApproved": true,
+        "amenities": [
+          "Bãi đỗ xe",
+          "Wifi"
+        ],
+        "courts": [
+          {
+            "id": 21,
+            "facilityId": 101,
+            "name": "Sân 1 (Tiêu chuẩn)",
+            "courtNumber": 1,
+            "courtType": "STANDARD",
+            "basePricePerHour": 110000.0,
+            "surfaceType": "Thảm BWF tiêu chuẩn",
+            "description": null,
+            "status": "ACTIVE"
+          },
+          {
+            "id": 22,
+            "facilityId": 101,
+            "name": "Sân 2 (Tiêu chuẩn)",
+            "courtNumber": 2,
+            "courtType": "STANDARD",
+            "basePricePerHour": 110000.0,
+            "surfaceType": "Thảm BWF tiêu chuẩn",
+            "description": null,
+            "status": "ACTIVE"
+          },
+          {
+            "id": 25,
+            "facilityId": 101,
+            "name": "QA updated court",
+            "courtNumber": 3,
+            "courtType": "STANDARD",
+            "basePricePerHour": 120000.0,
+            "surfaceType": "Thảm BWF tiêu chuẩn",
+            "description": null,
+            "status": "ACTIVE"
+          }
+        ]
+      },
+      "courts": [
+        {
+          "id": 21,
+          "facilityId": 101,
+          "name": "Sân 1 (Tiêu chuẩn)",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 22,
+          "facilityId": 101,
+          "name": "Sân 2 (Tiêu chuẩn)",
+          "courtNumber": 2,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 25,
+          "facilityId": 101,
+          "name": "QA updated court",
+          "courtNumber": 3,
+          "courtType": "STANDARD",
+          "basePricePerHour": 120000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ],
+      "priceRules": [],
+      "activeMaintenanceBlocks": []
+    },
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Rejected facility cannot book",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin APPROVE facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/101/approval",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Approved facility visible",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/101",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin PAUSE facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/101/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Paused facility cannot book",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner cannot bypass admin PAUSE",
+    "result": "FAIL",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/101/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400,
+      403
+    ],
+    "actualStatus": 200,
+    "response": {
+      "id": 101,
+      "ownerId": 27,
+      "name": "QA 08987751 updated",
+      "slug": "qa-08987751-main",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "ward": "Dịch Vọng",
+      "streetAddress": "123 Test",
+      "address": "123 Test, Cầu Giấy, Hà Nội",
+      "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+      "latitude": 21.03,
+      "longitude": 105.79,
+      "distanceKm": null,
+      "openTime": "06:00:00",
+      "closeTime": "23:00:00",
+      "openHours": "06:00 - 23:00",
+      "phone": "0901234567",
+      "messengerUrl": null,
+      "description": null,
+      "logoUrl": null,
+      "imageUrl": null,
+      "galleryImages": [],
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+      "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+      "sportType": "badminton",
+      "rating": 0.0,
+      "reviewCount": 0,
+      "minPrice": 110000.0,
+      "maxPrice": 120000.0,
+      "pricePerHour": 110000.0,
+      "status": "ACTIVE",
+      "isApproved": true,
+      "amenities": [
+        "Bãi đỗ xe",
+        "Wifi"
+      ],
+      "courts": [
+        {
+          "id": 21,
+          "facilityId": 101,
+          "name": "Sân 1 (Tiêu chuẩn)",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 22,
+          "facilityId": 101,
+          "name": "Sân 2 (Tiêu chuẩn)",
+          "courtNumber": 2,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 25,
+          "facilityId": 101,
+          "name": "QA updated court",
+          "courtNumber": 3,
+          "courtType": "STANDARD",
+          "basePricePerHour": 120000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin RESUME facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/101/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner PAUSE facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/101/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner RESUME own facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/101/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin UPDATE settings",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin settings persist on read",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject negative commission",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Reject negative hold duration",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Enable platform maintenance",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Platform maintenance blocks booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Disable platform maintenance",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Create booking for payment",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Booking uses configured 15-minute hold",
+    "result": "PASS",
+    "actualMinutes": 14.999805416666668
+  },
+  {
+    "group": "API CRUD",
+    "name": "PAYOS disabled fails safely",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/10/checkout",
+    "actor": "USER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "MOCK checkout isolated database",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/10/checkout",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Checkout retry same order code",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings/10/checkout",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Another user cannot fake payment",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/payments/mock-success",
+    "actor": "USER2",
+    "expectedStatus": [
+      403,
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "MOCK payment confirms own booking",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/payments/mock-success",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Read successful payment",
+    "result": "FAIL",
+    "method": "GET",
+    "path": "/api/payments/booking/10",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 500,
+    "response": {
+      "success": false,
+      "message": "Đã xảy ra lỗi trên hệ thống. Vui lòng thử lại sau.",
+      "data": null,
+      "timestamp": "2026-11-10T17:53:53.010297900Z"
+    },
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Confirmed booking has correct total",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/10",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin changes commission",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/v1/admin/settings",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Historical fee snapshot remains 5% after change",
+    "result": "PASS",
+    "before": "5|6000.00",
+    "after": "5|6000.00"
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin READ filtered transaction",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/v1/admin/transactions?provider=MOCK&status=SUCCESS",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner dashboard after payment",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/dashboard?facilityId=101&fromDate=2026-11-12&toDate=2026-11-12",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner marks paid booking COMPLETED",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/10/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Completed booking cannot revert to HELD",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/10/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin cannot self-lock",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/24/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Last admin cannot be demoted",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/24/role",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin promotes USER2 to owner",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/role",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "New role effective for existing session",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities",
+    "actor": "USER2",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin demotes USER2 to customer",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/role",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Demoted role loses owner access immediately",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities",
+    "actor": "USER2",
+    "expectedStatus": [
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin BLOCK user",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Blocked account cannot login",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 401,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Blocked session cannot book",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER2",
+    "expectedStatus": [
+      401,
+      403
+    ],
+    "actualStatus": 403,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Admin UNBLOCK user",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Unblocked user can login",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/v1/auth/login",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Concurrent users: exactly one booking winner",
+    "result": "PASS",
+    "statuses": [
+      409,
+      201
+    ]
+  },
+  {
+    "group": "API CRUD",
+    "name": "CREATE disposable court",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/101/courts",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE unbooked subcourt",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/courts/26",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Deleted court no longer exists",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/courts/26/availability?date=2026-11-12",
+    "actor": "guest",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE court with future booking retains history",
+    "result": "FAIL",
+    "method": "DELETE",
+    "path": "/api/owner/courts/25",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 500,
+    "response": {
+      "success": false,
+      "message": "Đã xảy ra lỗi trên hệ thống. Vui lòng thử lại sau.",
+      "data": null,
+      "timestamp": "2026-11-10T17:53:54.638826300Z"
+    },
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Customer booking history survives court deletion",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/bookings/10",
+    "actor": "USER",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE facility with booking deactivates",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/facilities/101",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Deactivated facility hidden publicly",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/101",
+    "actor": "guest",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Owner DELETE unbooked facility",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/facilities/102",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "Deleted facility removed from owner list",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER2",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API CRUD",
+    "name": "CREATE browser QA fixture",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Create a fresh owner facility",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "New owner facility must wait for admin approval (per RBAC plan)",
+    "result": "FAIL",
+    "actualStatus": "ACTIVE",
+    "actualIsApproved": true
+  },
+  {
+    "group": "API extended",
+    "name": "Admin suspends facility",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/105/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Owner cannot undo SUSPENDED through status endpoint",
+    "result": "FAIL",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/105/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400,
+      403
+    ],
+    "actualStatus": 200,
+    "response": {
+      "id": 105,
+      "ownerId": 27,
+      "name": "QA 08987751 extra",
+      "slug": "qa-08987751-extra",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "ward": "Dịch Vọng",
+      "streetAddress": "123 Test",
+      "address": "123 Test, Cầu Giấy, Hà Nội",
+      "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+      "latitude": 21.03,
+      "longitude": 105.79,
+      "distanceKm": null,
+      "openTime": "06:00:00",
+      "closeTime": "23:00:00",
+      "openHours": "06:00 - 23:00",
+      "phone": "0901234567",
+      "messengerUrl": null,
+      "description": null,
+      "logoUrl": null,
+      "imageUrl": null,
+      "galleryImages": [],
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+      "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+      "sportType": "badminton",
+      "rating": 0.0,
+      "reviewCount": 0,
+      "minPrice": 110000.0,
+      "maxPrice": 110000.0,
+      "pricePerHour": 110000.0,
+      "status": "ACTIVE",
+      "isApproved": true,
+      "amenities": [
+        "Bãi đỗ xe",
+        "Wifi"
+      ],
+      "courts": [
+        {
+          "id": 36,
+          "facilityId": 105,
+          "name": "Sân 1 (Tiêu chuẩn)",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 37,
+          "facilityId": 105,
+          "name": "Sân 2 (Tiêu chuẩn)",
+          "courtNumber": 2,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Owner cannot undo SUSPENDED through PUT form",
+    "result": "FAIL",
+    "method": "PUT",
+    "path": "/api/owner/facilities/105",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400,
+      403
+    ],
+    "actualStatus": 200,
+    "response": {
+      "id": 105,
+      "ownerId": 27,
+      "name": "QA 08987751 extra edit",
+      "slug": "qa-08987751-extra",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "ward": "Dịch Vọng",
+      "streetAddress": "123 Test",
+      "address": "123 Test, Cầu Giấy, Hà Nội",
+      "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+      "latitude": 21.03,
+      "longitude": 105.79,
+      "distanceKm": null,
+      "openTime": "06:00:00",
+      "closeTime": "23:00:00",
+      "openHours": "06:00 - 23:00",
+      "phone": "0901234567",
+      "messengerUrl": null,
+      "description": null,
+      "logoUrl": null,
+      "imageUrl": null,
+      "galleryImages": [],
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+      "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+      "sportType": "badminton",
+      "rating": 0.0,
+      "reviewCount": 0,
+      "minPrice": 110000.0,
+      "maxPrice": 110000.0,
+      "pricePerHour": 110000.0,
+      "status": "ACTIVE",
+      "isApproved": true,
+      "amenities": [
+        "Bãi đỗ xe",
+        "Wifi"
+      ],
+      "courts": [
+        {
+          "id": 36,
+          "facilityId": 105,
+          "name": "Sân 1 (Tiêu chuẩn)",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 37,
+          "facilityId": 105,
+          "name": "Sân 2 (Tiêu chuẩn)",
+          "courtNumber": 2,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Booking remains denied following admin suspension and owner reactivation",
+    "result": "FAIL",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      400,
+      403
+    ],
+    "actualStatus": 201,
+    "response": {
+      "success": true,
+      "message": "Giữ chỗ thành công. Vui lòng kiểm tra thời hạn trong đơn và tiếp tục thanh toán.",
+      "data": {
+        "id": 18,
+        "customerId": 25,
+        "facilityId": 105,
+        "facilityName": "QA 08987751 extra edit",
+        "courtId": 36,
+        "courtName": "Sân 1 (Tiêu chuẩn)",
+        "bookingDate": "2026-11-12",
+        "startTime": "18:00:00",
+        "endTime": "19:00:00",
+        "totalAmount": 110000.0,
+        "currency": "VND",
+        "status": "HELD",
+        "holdExpiresAt": "2026-11-11T01:13:32.9334932+07:00",
+        "note": "QA isolated CRUD",
+        "createdAt": "2026-11-11T00:58:32.9334932+07:00",
+        "googleCalendarUrl": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5BSmashCourt%5D+S%C3%A2n+1+%28Ti%C3%AAu+chu%E1%BA%A9n%29+-+QA+08987751+extra+edit&dates=20261112T110000Z/20261112T120000Z&details=M%C3%A3+%C4%91%E1%BA%B7t+s%C3%A2n%3A+%2318%0AS%C3%A2n%3A+S%C3%A2n+1+%28Ti%C3%AAu+chu%E1%BA%A9n%29%0AC%E1%BB%A5m+s%C3%A2n%3A+QA+08987751+extra+edit%0ATh%E1%BB%9Di+gian%3A+18%3A00+-+19%3A00+%282026-11-12%29%0AT%E1%BB%95ng+ti%E1%BB%81n%3A+110000.00+VND%0A%0A%C4%90%E1%BA%B7t+ch%E1%BB%97+qua+n%E1%BB%81n+t%E1%BA%A3ng+SmashCourt+Badminton.&location=123+Test%2C+C%E1%BA%A7u+Gi%E1%BA%A5y%2C+H%C3%A0+N%E1%BB%99i"
+      },
+      "timestamp": "2026-11-10T17:58:32.980531100Z"
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Missing facility returns 404",
+    "result": "PASS",
+    "method": "PUT",
+    "path": "/api/owner/facilities/9223372036854775800",
+    "actor": "OWNER",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Invalid operational status rejected",
+    "result": "FAIL",
+    "method": "PATCH",
+    "path": "/api/owner/facilities/105/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 200,
+    "response": {
+      "id": 105,
+      "ownerId": 27,
+      "name": "QA 08987751 extra edit",
+      "slug": "qa-08987751-extra",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "ward": "Dịch Vọng",
+      "streetAddress": "123 Test",
+      "address": "123 Test, Cầu Giấy, Hà Nội",
+      "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+      "latitude": 21.03,
+      "longitude": 105.79,
+      "distanceKm": null,
+      "openTime": "06:00:00",
+      "closeTime": "23:00:00",
+      "openHours": "06:00 - 23:00",
+      "phone": "0901234567",
+      "messengerUrl": null,
+      "description": null,
+      "logoUrl": null,
+      "imageUrl": null,
+      "galleryImages": [],
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+      "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+      "sportType": "badminton",
+      "rating": 0.0,
+      "reviewCount": 0,
+      "minPrice": 110000.0,
+      "maxPrice": 110000.0,
+      "pricePerHour": 110000.0,
+      "status": "ACTIVE",
+      "isApproved": true,
+      "amenities": [
+        "Bãi đỗ xe",
+        "Wifi"
+      ],
+      "courts": [
+        {
+          "id": 36,
+          "facilityId": 105,
+          "name": "Sân 1 (Tiêu chuẩn)",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        },
+        {
+          "id": 37,
+          "facilityId": 105,
+          "name": "Sân 2 (Tiêu chuẩn)",
+          "courtNumber": 2,
+          "courtType": "STANDARD",
+          "basePricePerHour": 110000.0,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Invalid booking status rejected",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/owner/bookings/9223372036854775800/status",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400,
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Admin invalid role rejected",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/role",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Admin invalid status rejected",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/users/26/status",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 400,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Truly unapproved facility hidden",
+    "result": "PASS",
+    "method": "GET",
+    "path": "/api/facilities/105",
+    "actor": "guest",
+    "expectedStatus": [
+      404
+    ],
+    "actualStatus": 404,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Admin approval synchronizes persisted approval flag",
+    "result": "PASS",
+    "method": "PATCH",
+    "path": "/api/v1/admin/facilities/105/approval",
+    "actor": "ADMIN",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 200,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Admin approved facility becomes public",
+    "result": "FAIL",
+    "method": "GET",
+    "path": "/api/facilities/105",
+    "actor": "guest",
+    "expectedStatus": [
+      200
+    ],
+    "actualStatus": 404,
+    "response": {
+      "success": false,
+      "message": "Không tìm thấy cụm sân.",
+      "data": null,
+      "timestamp": "2026-11-10T17:58:33.490352500Z"
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Admin approved facility becomes bookable",
+    "result": "FAIL",
+    "method": "POST",
+    "path": "/api/bookings",
+    "actor": "USER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 400,
+    "response": {
+      "success": false,
+      "message": "Cụm sân \"QA 08987751 extra edit\" hiện đang tạm ngưng hoạt động hoặc chưa được phê duyệt, không thể đặt sân!",
+      "data": null,
+      "timestamp": "2026-11-10T17:58:33.499772400Z"
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Nested court validation rejects negative price",
+    "result": "FAIL",
+    "method": "POST",
+    "path": "/api/owner/facilities",
+    "actor": "OWNER",
+    "expectedStatus": [
+      400
+    ],
+    "actualStatus": 201,
+    "response": {
+      "id": 106,
+      "ownerId": 27,
+      "name": "QA 08987751 nested bad",
+      "slug": "qa-08987751-nested-bad",
+      "city": "Hà Nội",
+      "district": "Cầu Giấy",
+      "ward": "Dịch Vọng",
+      "streetAddress": "123 Test",
+      "address": "123 Test, Cầu Giấy, Hà Nội",
+      "normalizedAddress": "123 Test, Phường Dịch Vọng, Quận Cầu Giấy, TP. Hà Nội",
+      "latitude": 21.03,
+      "longitude": 105.79,
+      "distanceKm": null,
+      "openTime": "06:00:00",
+      "closeTime": "23:00:00",
+      "openHours": "06:00 - 23:00",
+      "phone": "0901234567",
+      "messengerUrl": null,
+      "description": null,
+      "logoUrl": null,
+      "imageUrl": null,
+      "galleryImages": [],
+      "mapsEmbedUrl": "https://maps.google.com/maps?q=21.030000,105.790000&z=16&output=embed",
+      "mapsDirectionsUrl": "https://www.google.com/maps/dir/?api=1&destination=21.030000,105.790000",
+      "sportType": "badminton",
+      "rating": 0,
+      "reviewCount": 0,
+      "minPrice": -100000,
+      "maxPrice": -100000,
+      "pricePerHour": -100000,
+      "status": "ACTIVE",
+      "isApproved": true,
+      "amenities": [
+        "Bãi đỗ xe",
+        "Wifi"
+      ],
+      "courts": [
+        {
+          "id": 38,
+          "facilityId": 106,
+          "name": "Negative nested",
+          "courtNumber": 1,
+          "courtType": "STANDARD",
+          "basePricePerHour": -100000,
+          "surfaceType": "Thảm BWF tiêu chuẩn",
+          "description": null,
+          "status": "ACTIVE"
+        }
+      ]
+    },
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Maintenance applies atomically to all courts",
+    "result": "PASS",
+    "method": "POST",
+    "path": "/api/owner/facilities/105/maintenance",
+    "actor": "OWNER",
+    "expectedStatus": [
+      201
+    ],
+    "actualStatus": 201,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Release all-courts block 21",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/maintenance/21",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Release all-courts block 22",
+    "result": "PASS",
+    "method": "DELETE",
+    "path": "/api/owner/maintenance/22",
+    "actor": "OWNER",
+    "expectedStatus": [
+      204
+    ],
+    "actualStatus": 204,
+    "response": null,
+    "detail": ""
+  },
+  {
+    "group": "API extended",
+    "name": "Upload OWNER image/png",
+    "result": "PASS",
+    "actualStatus": 201,
+    "expectedStatus": 201,
+    "response": null
+  },
+  {
+    "group": "API extended",
+    "name": "Uploaded PNG publicly retrievable",
+    "result": "PASS"
+  },
+  {
+    "group": "API extended",
+    "name": "Upload USER image/png",
+    "result": "PASS",
+    "actualStatus": 403,
+    "expectedStatus": 403,
+    "response": null
+  },
+  {
+    "group": "API extended",
+    "name": "Upload OWNER text/plain",
+    "result": "PASS",
+    "actualStatus": 400,
+    "expectedStatus": 400,
+    "response": null
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Route guard guest cannot open admin",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Route guard USER cannot open admin",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Route guard OWNER cannot open admin",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Customer cannot open owner portal",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Admin opens five real-data tabs",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Admin settings save and reload through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Admin facility search and detail modal",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner opens all five real-data pages",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner CREATE facility using default contact form",
+    "result": "FAIL",
+    "detail": "{\"success\":false,\"message\":\"Dữ liệu vi phạm ràng buộc toàn vẹn của cơ sở dữ liệu.\",\"data\":null,\"timestamp\":\"2026-11-10T17:57:55.848432700Z\"}\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 201\nReceived: 400"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner CREATE facility with one plain phone",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner UPDATE facility using form",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner CREATE subcourt through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner UPDATE subcourt through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner DELETE subcourt through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner CREATE pricing through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner UPDATE pricing through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner DELETE pricing through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner CREATE maintenance through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Owner RELEASE maintenance through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Customer UPDATE profile through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Customer real browser booking holds server slot",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "Customer logout removes access token",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "ADMIN mobile portal renders without horizontal overflow",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "OWNER mobile portal renders without horizontal overflow",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser CRUD",
+    "name": "USER mobile portal renders without horizontal overflow",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "USER login through real form",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "OWNER login through real form",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "ADMIN login through real form",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Customer ADD favorite through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Customer REMOVE favorite through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Customer CANCEL held booking through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin changes user role through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin locks user through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin unlocks user through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin pauses facility through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin resumes facility through UI",
+    "result": "PASS"
+  },
+  {
+    "group": "Browser extended",
+    "name": "Admin transaction provider and status filters through UI",
+    "result": "PASS"
+  }
+]

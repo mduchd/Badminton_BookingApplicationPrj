@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-11",
+  "branch": "codex/fix-crud-roles",
+  "baseCommit": "01442b7",
+  "workingTreeChangesIncluded": true,
+  "mergedToMain": false,
+  "backend": {
+    "tests": 150,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "playwright": {
+    "startTime": "2026-11-11T04:26:20.267Z",
+    "duration": 156655.665,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "nodeTests": {
+    "tests": 5,
+    "passed": 5
+  },
+  "custom": {
+    "API CRUD": {
+      "tests": 175,
+      "passed": 175,
+      "failed": 0
+    },
+    "API extended": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "Browser CRUD": {
+      "tests": 24,
+      "passed": 24,
+      "failed": 0
+    },
+    "Browser extended": {
+      "tests": 12,
+      "passed": 12,
+      "failed": 0
+    }
+  },
+  "build": "PASS",
+  "lint": "PASS",
+  "flywayVersion": 20,
+  "postgresPhoneColumnLength": 300,
+  "total": 411,
+  "passed": 411,
+  "failed": 0,
+  "notes": [
+    "Final results use completed application views for mobile screenshots.",
+    "One standalone UI check initially exceeded 5 seconds while suites ran concurrently; serial rerun with explicit data wait passed.",
+    "Payment success uses isolated MOCK, provider E2E uses a local AI fixture. No real payment, OAuth, SMTP, push, Cloudinary or production verification."
+  ]
+}

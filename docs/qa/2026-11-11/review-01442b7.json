@@ -1,0 +1,53 @@
+{
+  "commit": "01442b71a21d8b8e5e5242ec79a305894e9cf37b",
+  "environment": "H2 + Spring MockMvc, real repositories, security/JWT and controllers",
+  "existingSuite": {
+    "tests": 110,
+    "passed": 86,
+    "failures": 7,
+    "errors": 4,
+    "skipped": 13
+  },
+  "focusedSuite": {
+    "tests": 7,
+    "passed": 4,
+    "failed": 3
+  },
+  "cases": [
+    {
+      "name": "ownerDeleteThenResumeMustNotBypassAdminSuspension",
+      "result": "FAIL",
+      "message": "Status expected:<400> but was:<200>"
+    },
+    {
+      "name": "paymentReadSerializesAfterRepositorySessionCloses",
+      "result": "PASS",
+      "message": null
+    },
+    {
+      "name": "pendingOwnerCanSaveContactUsingCurrentFrontendPayload",
+      "result": "FAIL",
+      "message": "Status expected:<200> but was:<400>"
+    },
+    {
+      "name": "adminCreateActiveFacilityHasConsistentApproval",
+      "result": "FAIL",
+      "message": "JSON path \"$.isApproved\" expected:<true> but was:<false>"
+    },
+    {
+      "name": "moderationUpdatesRealApprovalFlagAndPublicVisibility",
+      "result": "PASS",
+      "message": null
+    },
+    {
+      "name": "ownerCannotDirectlyResumeAdminSuspension",
+      "result": "PASS",
+      "message": null
+    },
+    {
+      "name": "ownerCreationRequiresApproval",
+      "result": "PASS",
+      "message": null
+    }
+  ]
+}
