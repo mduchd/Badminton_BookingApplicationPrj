@@ -126,6 +126,41 @@ class PaymentServiceTest {
     }
 
     @Test
+    void payosConnectionFailureIsServiceUnavailableNotBadRequest() {
+        ReflectionTestUtils.setField(service, "payOsClientId", "client-id");
+        ReflectionTestUtils.setField(service, "payOsApiKey", "api-key");
+        PayOsHelper payOs = mock(PayOsHelper.class);
+        ReflectionTestUtils.setField(service, "payOsHelper", payOs);
+        payment.setTransactionRef(null);
+        booking.setStatus(BookingStatus.HELD);
+        when(bookings.findByIdForUpdate(100L)).thenReturn(Optional.of(booking));
+        when(payments.findByBookingId(100L)).thenReturn(Optional.of(payment));
+        when(payOs.createPaymentLink(anyString(), anyString(), anyString(), anyLong(), anyLong(), anyString(), anyString(), anyString()))
+                .thenReturn(new PayOsHelper.PayOsPaymentLinkResult(false, null, null, null, "timeout", PayOsHelper.ErrorType.CONNECTION));
+
+        assertThrows(ExternalServiceException.class,
+                () -> service.createCheckout(100L, new CheckoutRequest("PAYOS", "https://example.com/s", "https://example.com/c"), 1L));
+    }
+
+    @Test
+    void payosBusinessRejectionStaysBadRequest() {
+        ReflectionTestUtils.setField(service, "payOsClientId", "client-id");
+        ReflectionTestUtils.setField(service, "payOsApiKey", "api-key");
+        PayOsHelper payOs = mock(PayOsHelper.class);
+        ReflectionTestUtils.setField(service, "payOsHelper", payOs);
+        payment.setTransactionRef(null);
+        booking.setStatus(BookingStatus.HELD);
+        when(bookings.findByIdForUpdate(100L)).thenReturn(Optional.of(booking));
+        when(payments.findByBookingId(100L)).thenReturn(Optional.of(payment));
+        when(payOs.createPaymentLink(anyString(), anyString(), anyString(), anyLong(), anyLong(), anyString(), anyString(), anyString()))
+                .thenReturn(new PayOsHelper.PayOsPaymentLinkResult(false, null, null, null, "Số tiền không hợp lệ"));
+
+        assertThrows(BadRequestException.class,
+                () -> service.createCheckout(100L, new CheckoutRequest("PAYOS", "https://example.com/s", "https://example.com/c"), 1L));
+        verify(payOs, times(1)).createPaymentLink(anyString(), anyString(), anyString(), anyLong(), anyLong(), anyString(), anyString(), anyString());
+    }
+
+    @Test
     void idempotentCheckoutReusesPendingSession() {
         ReflectionTestUtils.setField(service, "payOsClientId", "client-id");
         ReflectionTestUtils.setField(service, "payOsApiKey", "api-key");

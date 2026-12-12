@@ -212,7 +212,8 @@ public class BookingService {
             throw new BadRequestException("Bạn không có quyền hủy đơn đặt sân này!");
         }
 
-        if (booking.getStatus() == BookingStatus.CANCELLED) {
+        // Hủy lại đơn đã hủy hoặc đã hết hạn giữ chỗ là thao tác lặp: trả về trạng thái hiện tại.
+        if (booking.getStatus() == BookingStatus.CANCELLED || booking.getStatus() == BookingStatus.EXPIRED) {
             return toResponseWithLookups(booking);
         }
 
@@ -220,7 +221,7 @@ public class BookingService {
             throw new BadRequestException("Không thể hủy đơn đặt sân đã hoàn thành!");
         }
 
-        booking.setStatus(BookingStatus.CANCELLED);
+        booking.transitionTo(BookingStatus.CANCELLED);
         booking.setUpdatedAt(OffsetDateTime.now());
         bookingRepository.save(booking);
 

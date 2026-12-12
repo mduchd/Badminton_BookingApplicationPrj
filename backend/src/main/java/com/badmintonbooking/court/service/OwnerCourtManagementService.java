@@ -478,14 +478,9 @@ public class OwnerCourtManagementService {
             return toOwnerBookingDtos(List.of(booking), Map.of(facility.getId(), facility)).getFirst();
         }
 
-        boolean held = currentStatus == BookingStatus.HELD || currentStatus == BookingStatus.PENDING_PAYMENT;
-        boolean confirmed = currentStatus == BookingStatus.CONFIRMED;
-        boolean allowed = switch (nextStatus) {
-            case COMPLETED -> confirmed;
-            case CANCELLED -> held || confirmed;
-            default -> false;
-        };
-        if (!allowed) {
+        // Chủ sân chỉ được hoàn tất hoặc hủy đơn; mọi bước còn lại do hệ thống thực hiện.
+        boolean ownerMayRequest = nextStatus == BookingStatus.COMPLETED || nextStatus == BookingStatus.CANCELLED;
+        if (!ownerMayRequest || !currentStatus.canTransitionTo(nextStatus)) {
             throw new BadRequestException("Không thể chuyển đơn từ " + currentStatus + " sang " + nextStatus + ".");
         }
 
@@ -496,7 +491,7 @@ public class OwnerCourtManagementService {
                 occupancy.setActiveStatus(ActiveStatus.RELEASED);
             }
         }
-        booking.setStatus(nextStatus);
+        booking.transitionTo(nextStatus);
         booking.setUpdatedAt(now);
 
         return toOwnerBookingDtos(List.of(booking), Map.of(facility.getId(), facility)).getFirst();

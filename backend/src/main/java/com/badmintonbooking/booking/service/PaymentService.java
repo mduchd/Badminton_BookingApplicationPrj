@@ -18,6 +18,7 @@ import com.badmintonbooking.booking.repository.CourtOccupancyRepository;
 import com.badmintonbooking.booking.repository.PaymentRepository;
 import com.badmintonbooking.booking.repository.PaymentWebhookEventRepository;
 import com.badmintonbooking.common.exception.BadRequestException;
+import com.badmintonbooking.common.exception.ExternalServiceException;
 import com.badmintonbooking.common.exception.ResourceNotFoundException;
 import com.badmintonbooking.court.entity.Court;
 import com.badmintonbooking.court.entity.Facility;
@@ -127,7 +128,7 @@ public class PaymentService {
 
         OffsetDateTime now = OffsetDateTime.now();
         if (booking.getHoldExpiresAt() != null && booking.getHoldExpiresAt().isBefore(now)) {
-            booking.setStatus(BookingStatus.EXPIRED);
+            booking.transitionTo(BookingStatus.EXPIRED);
             bookingRepository.save(booking);
             throw new BadRequestException("Đã hết thời gian giữ chỗ. Vui lòng chọn lại khung giờ mới!");
         }
@@ -162,7 +163,7 @@ public class PaymentService {
         payment.setStatus(PaymentStatus.PENDING);
         paymentRepository.save(payment);
 
-        booking.setStatus(BookingStatus.PENDING_PAYMENT);
+        booking.transitionTo(BookingStatus.PENDING_PAYMENT);
         booking.setUpdatedAt(now);
         bookingRepository.save(booking);
 
@@ -191,6 +192,11 @@ public class PaymentService {
                     payOsRes = payOsHelper.createPaymentLink(
                             payOsClientId, payOsApiKey, payOsChecksumKey,
                             orderCode, booking.getTotalAmount().longValueExact(), desc, returnUrl, cancelUrl);
+                }
+
+                if (payOsRes.errorType() == PayOsHelper.ErrorType.CONNECTION) {
+                    log.error("payOS không khả dụng khi tạo phiên thanh toán cho đơn #{}: {}", booking.getId(), payOsRes.message());
+                    throw new ExternalServiceException("Cổng thanh toán payOS tạm thời không phản hồi. Giữ chỗ của bạn vẫn còn, vui lòng thử lại sau ít phút.");
                 }
 
                 if (!payOsRes.success() || isBlank(payOsRes.checkoutUrl()) || !payOsRes.checkoutUrl().startsWith("https://")) {
@@ -265,7 +271,7 @@ public class PaymentService {
         paymentRepository.save(payment);
 
         // 2. Chuyển Booking sang CONFIRMED
-        booking.setStatus(BookingStatus.CONFIRMED);
+        booking.transitionTo(BookingStatus.CONFIRMED);
         booking.setUpdatedAt(now);
         bookingRepository.save(booking);
 
@@ -379,7 +385,7 @@ public class PaymentService {
         payment.setCommissionAmount(fee);
         paymentRepository.save(payment);
 
-        booking.setStatus(BookingStatus.CONFIRMED);
+        booking.transitionTo(BookingStatus.CONFIRMED);
         booking.setUpdatedAt(now);
         bookingRepository.save(booking);
 

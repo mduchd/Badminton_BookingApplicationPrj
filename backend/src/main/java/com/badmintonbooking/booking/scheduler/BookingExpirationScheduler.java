@@ -50,7 +50,7 @@ public class BookingExpirationScheduler {
         log.info("Found {} expired booking holds to release", expiredBookings.size());
 
         for (Booking booking : expiredBookings) {
-            booking.setStatus(BookingStatus.EXPIRED);
+            booking.transitionTo(BookingStatus.EXPIRED);
             booking.setUpdatedAt(now);
             bookingRepository.save(booking);
 

@@ -33,6 +33,11 @@ spring:
   jackson:
     time-zone: Asia/Ho_Chi_Minh
 
+logging:
+  pattern:
+    # Mỗi dòng log mang mã yêu cầu (RequestIdFilter) để theo dõi một lần xử lý từ API tới payOS/webhook.
+    level: "%5p [%X{requestId:-}]"
+
 server:
   port: ${PORT:${SERVER_PORT:8080}}
   tomcat:

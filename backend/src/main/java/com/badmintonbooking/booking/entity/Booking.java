@@ -1,6 +1,7 @@
 package com.badmintonbooking.booking.entity;
 
 import com.badmintonbooking.booking.enums.BookingStatus;
+import com.badmintonbooking.common.exception.BadRequestException;
 import com.badmintonbooking.court.entity.Court;
 import com.badmintonbooking.court.entity.Facility;
 import com.badmintonbooking.user.entity.User;
@@ -115,6 +116,19 @@ public class Booking {
 
     public BookingStatus getStatus() { return status; }
     public void setStatus(BookingStatus status) { this.status = status; }
+
+    /**
+     * Chuyển trạng thái theo bảng chuyển hợp lệ của {@link BookingStatus}.
+     * Chuyển về chính trạng thái hiện tại là no-op; chuyển sai bước ném BadRequestException.
+     */
+    public void transitionTo(BookingStatus next) {
+        if (next == null) throw new BadRequestException("Trạng thái đơn không hợp lệ");
+        if (status == next) return;
+        if (status == null || !status.canTransitionTo(next)) {
+            throw new BadRequestException("Không thể chuyển đơn từ " + status + " sang " + next + ".");
+        }
+        this.status = next;
+    }
 
     public OffsetDateTime getHoldExpiresAt() { return holdExpiresAt; }
     public void setHoldExpiresAt(OffsetDateTime holdExpiresAt) { this.holdExpiresAt = holdExpiresAt; }
